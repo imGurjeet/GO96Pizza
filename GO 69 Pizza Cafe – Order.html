@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GO 69 Pizza Cafe – Order</title>
+<meta name="claude:search" content="Mobile menu and ordering page for GO 69 Pizza Cafe. Customers scan a table QR code, pick pizzas, burgers, shakes and more, then send the order on WhatsApp. A hidden QR view makes printable table QR codes. Looks like a maroon and gold food-cafe menu app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#2b0d0d;--mute:#7a5a50;--line:#ead9c3;--brand:#7a0f14;--gold:#f5c04a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0608;--card:#3b0d10;--ink:#fbeedd;--mute:#c9a99a;--line:#5a2326;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a0608;--card:#3b0d10;--ink:#fbeedd;--mute:#c9a99a;--line:#5a2326;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:90px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:10}
+[hidden]{display:none!important}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--brand);color:#fff}
+.hd{display:flex;align-items:center;gap:10px;padding:10px 12px 4px}
+.hd h1{margin:0;font-size:19px;color:var(--gold)}.hd p{margin:0;font-size:12px;opacity:.85}.hd div{flex:1}
+.tag{background:var(--gold);color:#3a0508;font-weight:700;border-radius:99px;padding:4px 12px;font-size:13px}.tag:empty{display:none}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 10px}
+.c{white-space:nowrap;border:0;border-radius:99px;padding:7px 14px;background:rgba(255,255,255,.16);color:#fff;font:inherit;cursor:pointer}
+.c.on{background:var(--gold);color:#3a0508;font-weight:700}
+main{max-width:700px;margin:0 auto;padding-top:4px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 12px}
+.it h3{margin:0;font-size:16px}.it p{margin:2px 0 10px;color:var(--mute);font-size:13px}.it h3+.vs{margin-top:10px}
+.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px 8px}
+.v{position:relative;border:1px solid var(--brand);background:transparent;color:var(--ink);border-radius:10px;padding:7px 4px;font:inherit;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.v small{color:var(--mute);font-size:11px}.v b{font-size:15px}
+.pz{display:grid;grid-template-columns:62px repeat(3,1fr);gap:8px;align-items:center}
+.pz>small{text-align:center;color:var(--mute);font-weight:700}.rl{font-size:12px;line-height:1.2;color:var(--mute)}
+.v i{position:absolute;top:-8px;right:-4px;background:var(--brand);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-style:normal}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:12;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
+#vb{display:block;width:100%;max-width:700px;margin:0 auto;border:0;border-radius:14px;background:var(--brand);color:#fff;font:700 16px system-ui,sans-serif;padding:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
+.pn{background:var(--bg);width:100%;max-width:600px;margin:0 auto;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.row{display:flex;justify-content:space-between;align-items:center}.row h2{margin:0}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.ln{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.ln span{flex:1}.ln small{color:var(--mute)}
+.q{display:flex;align-items:center;gap:8px}.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--brand);background:none;color:var(--ink);font-size:17px;cursor:pointer}
+.am{min-width:56px;text-align:right}
+.tt{display:flex;justify-content:space-between;font-size:18px;margin:12px 0}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin-top:8px}
+.wa{display:block;text-align:center;background:#25d366;color:#05230f;font-weight:700;padding:14px;border-radius:12px;text-decoration:none;margin-top:12px}
+.mute{color:var(--mute);font-size:13px}
+#qrv{max-width:900px;margin:0 auto;padding:16px}
+#qrv button.g{margin-top:10px;border:0;background:var(--brand);color:#fff;border-radius:10px;padding:11px 18px;font:inherit;cursor:pointer}
+#qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:14px}
+.qc{background:#fff;color:#2b0d0d;border-radius:12px;padding:12px;text-align:center;break-inside:avoid}
+.qc .qq{display:flex;justify-content:center;margin:8px 0}.qc h3{margin:0;font-size:20px}
+@media print{.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="top"><div class="hd"><div><h1>GO 69 Pizza Cafe</h1><p>The Food Café · Select items &amp; order on WhatsApp</p></div><span id="tb" class="tag"></span></div><nav id="nav"></nav></div>
+<main id="list"></main>
+<div id="bar" hidden><button id="vb"></button></div>
+</div>
+
+<div id="sheet" hidden><div class="pn">
+<div class="row"><h2>Your order</h2><button id="x" class="ghost">Close</button></div>
+<div id="ls"></div>
+<div class="tt"><span>Total</span><b id="tot"></b></div>
+<input id="tn" placeholder="Table number" inputmode="numeric">
+<input id="nm" placeholder="Your name (optional)">
+<textarea id="nt" rows="2" placeholder="Any note? e.g. less spicy"></textarea>
+<a id="wa" class="wa" target="_blank" rel="noopener">Send order on WhatsApp</a>
+<p class="mute">WhatsApp opens with your order ready. Just press Send there.</p>
+</div></div>
+
+<section id="qrv" hidden>
+<div class="noprint">
+<h2>Table QR codes</h2>
+<p class="mute">Paste the public link of this page (without #), choose the number of tables, then Generate. Use Export → PDF to print the stickers.</p>
+<input id="u" placeholder="https://...">
+<input id="n" type="number" min="1" max="60" value="10">
+<button class="g" id="g">Generate</button>
+</div>
+<div id="qrs"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const WA="919783276969";
+const P=(n,d,a,b)=>({n,d,z:1,v:[...a.map((p,i)=>["Classic "+"SML"[i],p]),...b.map((p,i)=>["Cheese Burst "+"SML"[i],p])]});
+const I=(n,p,d)=>({n,d,v:[["",p]]});
+const E=(n,a)=>({n,v:a.map((p,i)=>["SML"[i],p])});
+const M={
+"Pizza":[
+P("Margherita","Classic Cheese",[129,219,339],[199,299,459]),
+P("Veggie Lover","Onion & Capsicum",[169,229,339],[229,319,449]),
+P("Country Feast","Onion, Capsicum & Tomato",[179,229,339],[239,329,459]),
+P("Farm House","Onion, Capsicum, Mushroom, Black Olive",[189,249,359],[249,339,469]),
+P("Veggi Treat","Onion, Capsicum, Jalapeno, Sweet Corn",[189,249,359],[249,339,469]),
+P("Spicy Delight","Onion, Capsicum, Jalapeno, Sweet Corn",[189,249,359],[249,339,469]),
+P("Spicy Paneer","Paneer, Onion, Capsicum, Green Chili",[219,279,389],[279,369,499]),
+P("Peppy Paneer","Paneer, Onion, Capsicum, Red Paprika",[219,279,389],[279,369,499]),
+P("Tandoori Paneer","Onion, Capsicum, Tandoor Paneer",[219,279,389],[279,369,499]),
+P("Makhani Paneer","Onion, Capsicum, Tandoor Paneer",[229,289,409],[289,379,509]),
+P("5 Star","Onion, Capsicum, Paneer, Mushroom, Sweet Corn",[229,289,409],[289,379,509])],
+"Burger":[I("Classic Crunchy",59),I("Aloo Tikki Burger",69),I("Double Tikki Burger",79),I("Cheese Burger",99),I("Spicy Paneer Burger",119),I("Extra Cheese Slice",29)],
+"Rolls":[I("Veg. Roll",89),I("Paneer Roll",109),I("Cheese Roll",129)],
+"Pasta":[I("Red Sauce Pasta",129),I("Chilli Red Sauce Pasta",129),I("White Sauce Pasta",139)],
+"Garlic Bread":[I("Stuffed Garlic Bread",129)],
+"Fries":[I("Normal Fries",69),I("Masala Fries",89),I("Peri Peri Fries",89),I("Cheese Fries",129)],
+"Sandwich":[I("Veg. Grilled Sandwich",89),I("Mumbai Sandwich",99),I("Paneer Tikka Sandwich",139),I("Cheese Corn Sandwich",159)],
+"Maggie":[I("Masala Maggie",79),I("Veg. Maggie",99),I("Cheese Maggie",119)],
+"Momos":[I("Steam Momo",89),I("Fried Momo",129)],
+"Patties":[I("Aloo Patties",25),I("Masala Patties",49),I("Paneer Patties",59),I("Cheese Patties",69)],
+"Shakes":[I("Pineapple Shake",79),I("Butter Scotch Shake",79),I("Blueberry Shake",79),I("Strawberry Shake",79),I("Chocolate Shake",99),I("Oreo Shake",109),I("Kit-Kat Shake",119),I("Cold Coffee",69),I("Hot Coffee",39)],
+"Mocktails":[I("Mint Mojito",69),I("Strawberry Mojito",89),I("Blue Legon",89)],
+"Combo":[I("Fries + Coke",79),I("Tikki Burger + Coke",79),I("Aloo Tikki Burger + Fries + Coke",129),I("Onion Pizza + Fries + Coke",179),I("Veg. Pizza M. + Burger + Coke",299),I("Paneer Pizza M. + Burger + Coke",389)],
+"Couple Combo":[I("Red/White Sauce Pasta + Mojito",199),I("Red Sauce Pasta + Roll + Mojito",219),I("Burger + Masala Patties + Fries + Mojito",239),I("Stuffed Garlic Bread + Burger + Mojito",249)],
+"Special Pizza":[I("Special Pizza – Pack of 5",499,"Onion, Tomato, Capsicum, Corn, Paneer")],
+"Extra":[E("Extra Cheese",[40,50,60]),E("Cheese Over Load",[50,70,80]),E("Extra Paneer",[20,30,40])]
+};
+const C=Object.keys(M),$=s=>document.querySelector(s),R=n=>"₹"+n;
+let ci=0,cart={};
+const cnt=()=>Object.values(cart).reduce((a,o)=>a+o.q,0),tot=()=>Object.values(cart).reduce((a,o)=>a+o.p*o.q,0);
+function nav(){$('#nav').innerHTML=C.map((c,i)=>`<button class="c${i==ci?" on":""}" data-c="${i}">${c}</button>`).join("")}
+function list(){const cn=C[ci];$('#list').innerHTML=M[cn].map((it,x)=>{
+const b=(v,y)=>{const o=cart[cn+"|"+it.n+"|"+v[0]];return `<button class="v" data-x="${x}" data-y="${y}">${it.z?"":`<small>${v[0]||"+ Add"}</small>`}<b>${R(v[1])}</b>${o?`<i>×${o.q}</i>`:""}</button>`};
+const g=it.z?`<div class="pz"><span></span><small>S</small><small>M</small><small>L</small><span class="rl">Classic</span>${[0,1,2].map(y=>b(it.v[y],y)).join("")}<span class="rl">Cheese Burst</span>${[3,4,5].map(y=>b(it.v[y],y)).join("")}</div>`:`<div class="vs">${it.v.map(b).join("")}</div>`;
+return `<div class="it"><h3>${it.n}</h3>${it.d?`<p>${it.d}</p>`:""}${g}</div>`}).join("")}
+function bar(){const q=cnt();$('#bar').hidden=!q;$('#vb').textContent=q+" item"+(q>1?"s":"")+" · "+R(tot())+" · View order"}
+function link(){const t=$('#tn').value.trim(),n=$('#nm').value.trim(),o=$('#nt').value.trim();
+let s="*New Order – GO 69 Pizza Cafe*\nTable: "+(t||"-")+(n?"\nName: "+n:"")+"\n\n";
+Object.values(cart).forEach((e,i)=>s+=(i+1)+". "+e.n+" x"+e.q+" = "+R(e.p*e.q)+"\n");
+s+="\n*Total: "+R(tot())+"*"+(o?"\nNote: "+o:"");
+$('#wa').href="https://wa.me/"+WA+"?text="+encodeURIComponent(s)}
+function lines(){const e=Object.entries(cart);if(!e.length){$('#sheet').hidden=true;bar();list();return}
+$('#ls').innerHTML=e.map(([k,o])=>`<div class="ln"><span>${o.n}<br><small>${R(o.p)} each</small></span><div class="q"><button data-k="${k}" data-d="-1">−</button><b>${o.q}</b><button data-k="${k}" data-d="1">+</button></div><b class="am">${R(o.p*o.q)}</b></div>`).join("");
+$('#tot').textContent=R(tot());link();bar();list()}
+$('#nav').onclick=e=>{const b=e.target.closest('[data-c]');if(b){ci=+b.dataset.c;nav();list();scrollTo(0,0)}};
+$('#list').onclick=e=>{const b=e.target.closest('.v');if(!b)return;const it=M[C[ci]][b.dataset.x],v=it.v[b.dataset.y],k=C[ci]+"|"+it.n+"|"+v[0];
+(cart[k]=cart[k]||{n:it.n+(v[0]?" ("+v[0]+")":""),p:v[1],q:0}).q++;list();bar()};
+$('#vb').onclick=()=>{$('#sheet').hidden=false;lines()};
+$('#x').onclick=()=>{$('#sheet').hidden=true};
+$('#ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=cart[b.dataset.k];o.q+=+b.dataset.d;if(o.q<1)delete cart[b.dataset.k];lines()};
+['#tn','#nm','#nt'].forEach(s=>$(s).oninput=link);
+function route(){const h=location.hash.slice(1),q=h==="qr";$('#qrv').hidden=!q;$('#app').hidden=q;
+const m=/^t(\d{1,3})$/.exec(h);if(m){$('#tn').value=m[1];$('#tb').textContent="Table "+m[1];link()}}
+$('#g').onclick=()=>{const b=$('#u').value.split('#')[0],n=Math.min(60,+$('#n').value||1),w=$('#qrs');w.innerHTML="";
+for(let i=1;i<=n;i++){const c=document.createElement('div');c.className='qc';c.innerHTML='<b>GO 69 Pizza Cafe</b><div class="qq"></div><h3>Table '+i+'</h3><small>Scan to order</small>';w.appendChild(c);
+if(window.QRCode)new QRCode(c.querySelector('.qq'),{text:b+'#t'+i,width:150,height:150})}};
+try{$('#u').value=location.href.split('#')[0]}catch(e){}
+nav();list();bar();route();addEventListener('hashchange',route);
+</script>
+</body>
+</html>
